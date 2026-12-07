@@ -81,3 +81,34 @@ int ivestiSkaiciu(string tekstas, int nuo, int iki)
         cout << "Klaida! Galima įvesti nuo " << nuo << " iki " << iki << "." << endl;
     }
 }
+void printCheck()
+{
+    ofstream out("receipt.txt");
+    out << fixed << setprecision(2);
+    out << "Sveiki atvykę į restoraną „Rytas ne komanda“" << endl << endl;
+
+    double tarpine = 0;
+    for (int i = 0; i < menuList.size(); i++) {
+        if (kiekiai[i] == 0) continue;
+
+        double suma = kiekiai[i] * menuList[i].menuPrice;
+        tarpine += suma;
+        out << left << setw(3) << kiekiai[i] << setw(38) << menuList[i].menuItem
+            << right << setw(6) << suma << "€" << endl;
+    }
+
+    double mokesciai = round(tarpine * 0.21 * 100) / 100;   // Cia 21Į pvm'as ir suaplavinti iki centuku
+    double galutine = tarpine + mokesciai;
+
+    out << endl;
+    out << left << setw(41) << "Tarpinė suma" << right << setw(6) << tarpine << "€" << endl;
+    out << left << setw(41) << "Mokesčiai (21%)" << right << setw(6) << mokesciai << "€" << endl;
+    out << left << setw(41) << "Galutinė suma" << right << setw(6) << galutine << "€" << endl;
+    out.close();
+    ifstream in("receipt.txt");
+    string eil;
+    cout << endl;
+    while (getline(in, eil))
+        cout << eil << endl;
+    in.close();
+}
