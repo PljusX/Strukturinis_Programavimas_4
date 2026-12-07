@@ -55,3 +55,29 @@ void getData()
     }
     in.close();
 }
+
+void showMenu()
+{
+    cout << "PUSRYČIŲ MENIU" << endl;
+    cout << fixed << setprecision(2);
+    for (int i = 0; i < menuList.size(); i++)
+        cout << setw(2) << i + 1 << ". " << left << setw(38) << menuList[i].menuItem << right
+             << menuList[i].menuPrice << "€" << endl;
+
+    cout << "Įveskite patiekalo numerį, tada porcijų skaičių." << endl;
+    cout << "Norėdami baigti užsakymą, įveskite 0." << endl;
+}
+
+int ivestiSkaiciu(string tekstas, int nuo, int iki)
+{
+    int x;
+    while (true) {
+        cout << tekstas;
+        if (cin >> x && x >= nuo && x <= iki)
+            return x;
+
+        cin.clear();         // jeigu raides - isvalom klaida, turi butu skaiciaia
+        cin.ignore(1000, '\n');
+        cout << "Klaida! Galima įvesti nuo " << nuo << " iki " << iki << "." << endl;
+    }
+}
